@@ -1,0 +1,200 @@
+/* @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap');
+
+body {
+  font-family: 'Comfortaa', sans-serif;
+  background-color: #111;
+}
+
+.card-hover {
+  width: 17rem;
+  height: 18rem;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.4s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+}
+
+.card-img-top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card-hover:hover .card-img-top {
+  transform: scale(1.15);
+}
+
+.card-overlay {
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent 60%);
+}
+
+.overlay-content {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.65);
+  border-radius: 10px 10px 0 0;
+  transform: translateY(70%);
+  transition: transform 0.6s ease;
+  padding-bottom: 0.8rem;
+}
+
+.card-hover:hover .overlay-content {
+  transform: translateY(0%);
+}
+
+.overlay-content h4 {
+  font-family: 'DM Serif Display', serif;
+  color: #fff;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.overlay-content p,
+.overlay-content button {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.1s;
+}
+
+.card-hover:hover .overlay-content p,
+.card-hover:hover .overlay-content button {
+  opacity: 1;
+}
+
+.overlay-content p {
+  font-size: 0.85rem;
+  color: #ddd;
+  margin-top: 0.4rem;
+}
+
+.btn-dark {
+  background-color: #111;
+  border: none;
+  font-size: 0.85rem;
+}
+
+.btn-dark:hover {
+  background-color: #333;
+} */
+
+
+@import url("https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap");
+
+body {
+  font-family: "Comfortaa", sans-serif;
+  background-color: #111;
+  color: #fff;
+}
+
+/* ===== Card Hover Effects ===== */
+.card-hover {
+  width: 17rem;
+  height: 18rem;
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.7);
+}
+
+.card-img-top {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card-hover:hover .card-img-top {
+  transform: scale(1.15);
+}
+
+/* ===== Overlay Container ===== */
+.card-overlay {
+  height: 100%;
+  display: flex;
+  align-items: flex-end; /* title at bottom initially */
+  justify-content: center;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), transparent 60%);
+}
+
+/* ===== Overlay Content ===== */
+.overlay-content {
+  width: 100%;
+  background: rgba(0, 0, 0, 0.65);
+  border-radius: 10px 10px 0 0;
+  padding: 0.8rem 0.5rem;
+  transform: translateY(70%); /* slide up effect */
+  transition: transform 0.6s ease;
+}
+
+.card-hover:hover .overlay-content {
+  transform: translateY(0%);
+}
+
+/* ===== Title Always Visible ===== */
+.overlay-content h4,
+.overlay-content h5 {
+  font-family: "DM Serif Display", serif;
+  color: #fff;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+/* ===== Description & Button Hidden Initially ===== */
+.overlay-content p,
+.overlay-content button {
+  opacity: 0;
+  transition: opacity 0.5s ease 0.1s;
+}
+
+/* ===== Fade In on Hover ===== */
+.card-hover:hover .overlay-content p,
+.card-hover:hover .overlay-content button {
+  opacity: 1;
+}
+
+/* ===== Description Styling ===== */
+.overlay-content p {
+  font-size: 0.85rem;
+  color: #ddd;
+  margin-top: 0.4rem;
+}
+
+/* ===== Button Styling ===== */
+.btn-dark {
+  background-color: #111;
+  border: none;
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+}
+
+.btn-dark:hover {
+  background-color: #333;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 768px) {
+  .card-hover {
+    width: 90%;
+    height: 16rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .card-hover {
+    width: 100%;
+    height: 14rem;
+  }
+}

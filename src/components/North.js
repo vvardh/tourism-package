@@ -3,7 +3,8 @@
 
 import React, { useState, useEffect } from "react";
 import "bootstrap/dist/css/bootstrap.min.css";
-
+import DatePicker from "react-datepicker";
+import "react-datepicker/dist/react-datepicker.css";
 import { BrowserRouter as Router, Routes, Route, useNavigate } from "react-router-dom";
 
 const countries = [
@@ -427,7 +428,7 @@ setLoading(false);
 const handleMouseLeave = () => setFlipped(false);
  const navigate = useNavigate();
  const goToContact = () => {
-    navigate("/contactus"); // navigates to Contact page
+    navigate("/contactus"); // navigates to About page
   };
 return (
 <div className="col-md-4 mb-4">
@@ -507,7 +508,115 @@ Enquire Now
 </div>
 );
 };
+// Booking form
+const BookingForm = ({ destination, onClose }) => {
+const [fromDate, setFromDate] = useState(null);
+const [toDate, setToDate] = useState(null);
+const [time, setTime] = useState("");
+const [people, setPeople] = useState(1);
+const [price, setPrice] = useState(0);
+useEffect(() => {
+setPrice(people * 500);
+}, [people]);
+const handleSubmit = (e) => {
+e.preventDefault();
+alert(
+`Booking for ${destination}\nFrom: ${fromDate}\nTo: ${toDate}\nTime:
+${time}\nPeople: ${people}\nPrice: ₹${price}`
+);
+onClose();
+};
+return (
+<div className="container mt-4">
+<form
+onSubmit={handleSubmit}
+className="p-4 border rounded bg-light shadow"
+>
+<h4>Booking for {destination}</h4>
+<div className="mb-3">
+<label className="form-label">From Date</label>
+<DatePicker
+selected={fromDate}
+onChange={(date) => setFromDate(date)}
+className="form-control"
+dateFormat="dd/MM/yyyy"
+/>
+</div>
+<div className="mb-3">
+<label className="form-label">To Date</label>
+<DatePicker
+selected={toDate}
+onChange={(date) => setToDate(date)}
+className="form-control"
+dateFormat="dd/MM/yyyy"
+minDate={fromDate}
+/>
+</div>
+<div className="mb-3">
+<label className="form-label">Time</label>
+<input
+type="time"
+className="form-control"
+value={time}
+onChange={(e) => setTime(e.target.value)}
+/>
+</div>
+<div className="mb-3">
+<label className="form-label">People</label>
+<select
+className="form-select"
+value={people}
+onChange={(e) => setPeople(parseInt(e.target.value))}
+>
+{[1, 2, 3, 4, 5].map((n) => (
+<option key={n} value={n}>
+{n}
+</option>
+))}
+</select>
+</div>
+<div className="mb-3">
+<label>Total Price</label>
+<input
+type="text"
+className="form-control"
+value={`₹${price}`}
+readOnly
+/>
+</div>
+<div className="d-flex justify-content-between">
+<button className="btn btn-success" type="submit">
+Confirm
+</button>
+<button className="btn btn-secondary" onClick={onClose}>
+Cancel
+</button>
+</div>
+</form>
+</div>
+);
+};
+//cart
+function Descart(){
+const [cart, setCart] = useState([]);
+const [showCart, setShowCart] = useState(false);
 
+  const addToCart = (product) => {
+    setCart([...cart, { ...product, qty: 1 }]);
+  };
+
+  const removeFromCart = (productId) => {
+    setCart(cart.filter((item) => item.id !== productId));
+  };
+
+  const totalAmount = cart.reduce(
+    (total, item) => total + item.price * item.qty,
+    0
+  );
+
+
+  const isInCart = (productId) => cart.some((item) => item.id === productId);
+}
 // Main App
 export default function North() {
 const [activeBooking, setActiveBooking] = useState(null);
@@ -558,7 +667,12 @@ onBook={setActiveBooking}
 </div>
 </>
 )}
-
+{activeBooking && (
+<BookingForm
+destination={activeBooking}
+onClose={() => setActiveBooking(null)}
+/>
+)}
 </div>
 );
 }

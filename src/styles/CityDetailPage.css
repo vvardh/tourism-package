@@ -1,0 +1,405 @@
+/* CityDetailPage.css - HorizonView Premium Styling */
+
+.city-detail-container {
+  min-height: 100vh;
+  position: relative;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  overflow: hidden;
+  padding: 80px 0;
+}
+
+/* Background Container */
+.background-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.background-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.6);
+  transition: filter 0.5s ease;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg, rgba(26, 26, 46, 0.7) 0%, rgba(22, 33, 62, 0.6) 100%);
+  backdrop-filter: blur(2px);
+}
+
+/* Background Controls */
+.background-controls {
+  position: fixed;
+  top: 120px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  z-index: 999;
+}
+
+.bg-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.bg-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.1);
+}
+
+/* Glass Card Effects */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-radius: 20px !important;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glass-card:hover {
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 15px 40px 0 rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-5px);
+}
+
+.glass-card-inner {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Back Button */
+.back-button {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: white;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+/* Page Title Styling */
+.page-title {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.page-subtitle {
+  font-size: 1.4rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Carousel Styling */
+.glass-carousel {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+}
+
+.carousel-image {
+  height: 500px;
+  object-fit: cover;
+}
+
+.glass-caption h5 {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  font-weight: 600;
+  border-radius: 15px;
+}
+
+/* Weather Info Styling */
+.weather-info .weather-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.weather-info i {
+  font-size: 1.2rem;
+  width: 30px;
+}
+
+/* Lists Styling */
+.highlight-list,
+.itinerary-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.highlight-list li {
+  display: flex;
+  align-items: center;
+}
+
+.itinerary-list li {
+  border-left: 3px solid #ff6b6b;
+  padding-left: 20px;
+  margin-left: 10px;
+}
+
+.itinerary-number {
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  color: white;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+/* Reviews Styling */
+.review-item {
+  transition: all 0.3s ease;
+}
+
+.review-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  transform: translateX(5px);
+}
+
+/* Enquire Button */
+.btn-enquire {
+  background: linear-gradient(45deg, #ff6b6b, #feca57) !important;
+  color: white !important;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-enquire::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-enquire:hover::before {
+  left: 100%;
+}
+
+/* Gradient Text */
+.gradient-text {
+  background: linear-gradient(45deg, #ff6b6b, #feca57, #48dbfb);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.position-relative.z-1 {
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .page-title {
+    font-size: 3.5rem;
+  }
+  
+  .carousel-image {
+    height: 450px;
+  }
+}
+
+@media (max-width: 992px) {
+  .page-title {
+    font-size: 3rem;
+  }
+  
+  .page-subtitle {
+    font-size: 1.2rem;
+    max-width: 500px;
+  }
+  
+  .carousel-image {
+    height: 400px;
+  }
+  
+  .background-controls {
+    top: 100px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .city-detail-container {
+    padding: 60px 0;
+  }
+  
+  .page-title {
+    font-size: 2.5rem;
+  }
+  
+  .page-subtitle {
+    font-size: 1.1rem;
+    max-width: 400px;
+  }
+  
+  .carousel-image {
+    height: 350px;
+  }
+  
+  .background-controls {
+    top: 90px;
+    right: 15px;
+  }
+  
+  .bg-btn {
+    width: 35px;
+    height: 35px;
+    font-size: 0.9rem;
+  }
+  
+  .btn-enquire {
+    font-size: 1.2rem !important;
+    padding: 12px 30px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .city-detail-container {
+    padding: 50px 0;
+  }
+  
+  .page-title {
+    font-size: 2.2rem;
+  }
+  
+  .page-subtitle {
+    font-size: 1rem;
+    max-width: 300px;
+  }
+  
+  .carousel-image {
+    height: 300px;
+  }
+  
+  .background-controls {
+    top: 80px;
+    right: 10px;
+    flex-direction: row;
+    gap: 8px;
+  }
+  
+  .bg-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+  
+  .btn-enquire {
+    font-size: 1.1rem !important;
+    padding: 10px 25px !important;
+  }
+  
+  .glass-card {
+    border-radius: 15px !important;
+  }
+}
+
+/* Extra Small Devices */
+@media (max-width: 400px) {
+  .page-title {
+    font-size: 2rem;
+  }
+  
+  .page-subtitle {
+    font-size: 0.95rem;
+    max-width: 280px;
+  }
+  
+  .carousel-image {
+    height: 250px;
+  }
+}
+
+/* Custom Scrollbar */
+.city-detail-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.city-detail-container::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.city-detail-container::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  border-radius: 10px;
+}
+
+.city-detail-container::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #ff5252, #ffb142);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Performance optimizations */
+.glass-card {
+  will-change: transform;
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .bg-btn,
+  .btn-enquire {
+    transition: none;
+  }
+}
+
+

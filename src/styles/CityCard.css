@@ -1,0 +1,55 @@
+body {
+  background-color: #f3f4f6;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Card Container */
+.travel-card {
+  width: 300px;
+  height: 350px;
+  border-radius: 2rem;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: #000;
+}
+
+.travel-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Image */
+.travel-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2rem;
+  opacity: 0.95;
+  transition: transform 0.4s ease;
+}
+
+.travel-card:hover .travel-image {
+  transform: scale(1.05);
+}
+
+/* Overlay */
+.travel-overlay {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent 60%);
+  border-radius: 0 0 2rem 2rem;
+}
+
+/* Button */
+.reserve-btn {
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  border: none;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.reserve-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+  color: #000;
+}

@@ -1,44 +1,52 @@
-import React from 'react';
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Home from './components/Home';
-import AboutUs from './components/AboutUs';
-import Footer from './components/Footer';
-import ContactUs from './components/ContactUs';
-
-import Services from './components/Services';
-import North from './components/North';
-import South from './components/South';
-
-
-import "bootstrap/dist/js/bootstrap.bundle.min.js";
-
-
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import NorthPage from "./pages/NorthPage";
+import SouthPage from "./pages/SouthPage";
+import CityPage from "./pages/CityPage";
+import CityDetailPage from "./pages/CityDetailPage";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import CategoriesPage from "./pages/CategoriesPage";
+import DestinationList from "./pages/DestinationList";
+import DestinationDetailsPage from "./pages/DestinationDetailsPage";
 
 function App() {
-  
   return (
     
-     <Router>
-      
-         <Navbar /> 
-        
-          <Routes>
-            <Route path="/" element={<Home/>} />
-            <Route path="/aboutus" element={<AboutUs />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/contactus" element={<ContactUs />} />
-             
-              <Route path="/north" element={<North />} />
-               <Route path="/south" element={<South />} />
-                
-            
-             
-          </Routes>
+        <>
+           <Navbar/>
+        <Routes>
           
-         <Footer /> 
-      
-    </Router>
+      <Route path="/" element={<Home />} />
+      {/* North and South region pages */}
+      <Route path="/northpage" element={<NorthPage />} />
+      <Route path="/southpage" element={<SouthPage />} />
+
+      {/* CityPage comes first to match /city/:stateName */}
+      <Route path="/city/:stateName" element={<CityPage />} />
+
+      {/* CityDetailPage comes second to match /city/:stateName/:cityName */}
+      <Route path="/city/:stateName/:cityName" element={<CityDetailPage />} />
+ <Route path="/categoriespage" element={<CategoriesPage />} />
+
+ {/* Destination List Page - Shows destinations for a category */}
+        <Route path="/category/:category" element={<DestinationList />} />
+
+        {/* Destination Details Page - Shows full details */}
+        <Route path="/destination/:id" element={<DestinationDetailsPage />} />
+
+
+      {/* Optional: fallback route */}
+      <Route
+        path="*"
+        element={<div className="container text-center py-5 text-light">
+          <h2>Page Not Found</h2>
+        </div>} />
+        
+    </Routes> 
+    <Footer/>
+    </>
+   
   );
 }
 
