@@ -9,15 +9,23 @@ import Home from "./pages/Home";
 import CategoriesPage from "./pages/CategoriesPage";
 import DestinationList from "./pages/DestinationList";
 import DestinationDetailsPage from "./pages/DestinationDetailsPage";
+import Contact from "./pages/Contact";
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/js/bootstrap.bundle.min.js";
+import 'bootstrap/dist/css/bootstrap.min.css'; // Optional - include if using Bootstrap
+import './styles/universalfont.css';
+
 
 function App() {
   return (
     
         <>
            <Navbar/>
+         
         <Routes>
           
       <Route path="/" element={<Home />} />
+        <Route path="/contact" element={<Contact />} />
       {/* North and South region pages */}
       <Route path="/northpage" element={<NorthPage />} />
       <Route path="/southpage" element={<SouthPage />} />
@@ -44,6 +52,7 @@ function App() {
         </div>} />
         
     </Routes> 
+    
     <Footer/>
     </>
    

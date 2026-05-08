@@ -1,91 +1,4 @@
-// import React from "react";
-// import { useParams, useNavigate, useLocation } from "react-router-dom";
-// import CityCard from "../components/CityCard";
-// import NorthCitiesData from "../data/NorthCitiesData";
-// import SouthCitiesData from "../data/SouthCitiesData";
 
-// const CityPage = () => {
-//   const { stateName } = useParams();
-//   const navigate = useNavigate();
-//   const location = useLocation();
-
-//   const decodedStateName = decodeURIComponent(stateName).toLowerCase().trim();
-
-//   // Merge North and South
-//   const allStates = { ...NorthCitiesData, ...SouthCitiesData };
-
-//   // Normalize keys: lowercase and trim
-//   const stateKey = Object.keys(allStates).find(
-//     (key) => key.toLowerCase().trim() === decodedStateName
-//   );
-
-//   const cities = stateKey ? allStates[stateKey] : [];
-
-//   // Get region from query param if provided
-//   const searchParams = new URLSearchParams(location.search);
-//   const region = searchParams.get("region"); // 'north' or 'south'
-
-//   const handleBackToStates = () => {
-//     if (region === "north") {
-//       navigate("/destinations/north");
-//     } else if (region === "south") {
-//       navigate("/destinations/south");
-//     } else {
-//       navigate(-1); // fallback
-//     }
-//   };
-
-//   if (cities.length === 0) {
-//     return (
-//       <div className="container text-center py-5">
-//         <h2 className="text-light mb-3">
-//           No cities found for "{decodedStateName}"
-//         </h2>
-//         <p className="text-light">Please go back and select another state.</p>
-//         <button
-//           className="btn btn-outline-light mt-3"
-//           onClick={handleBackToStates}
-//         >
-//           &larr; Back to States
-//         </button>
-//       </div>
-//     );
-//   }
-
-//   return (
-//     <div
-//       className="min-vh-100 text-center py-5"
-//       style={{
-//         backgroundImage:
-//           "url('https://images.pexels.com/photos/417173/pexels-photo-417173.jpeg')",
-//         backgroundSize: "cover",
-//         backgroundPosition: "center",
-//         backgroundAttachment: "fixed",
-//       }}
-//     >
-//       <div className="container position-relative">
-//         <button
-//           className="btn btn-outline-light mb-4"
-//           onClick={handleBackToStates}
-//         >
-//           &larr; Back to States
-//         </button>
-
-//         <h2 className="text-light mb-5 fw-bold">Cities in {stateKey}</h2>
-
-//         <div className="d-flex flex-wrap justify-content-center">
-//           {cities.map((city, index) => (
-//             <div key={index} className="m-2" style={{ minWidth: "250px" }}>
-//               <CityCard city={city} stateName={stateKey} />
-//             </div>
-//           ))}
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default CityPage;
 
 
 
@@ -95,13 +8,16 @@ import { motion } from "framer-motion";
 import CityCard from "../components/CityCard";
 import NorthCitiesData from "../data/NorthCitiesData";
 import SouthCitiesData from "../data/SouthCitiesData";
+import statesNorth from "../data/statesNorth";
+import statesSouth from "../data/statesSouth";
 import "../styles/CityPage.css";
+
 
 const CityPage = () => {
   const { stateName } = useParams();
   const navigate = useNavigate();
   const location = useLocation();
-  const [currentBrightness, setCurrentBrightness] = useState(0.85);
+  // const [currentBrightness, setCurrentBrightness] = useState(0.85);
   const [visibleCards, setVisibleCards] = useState([]);
 
   const decodedStateName = decodeURIComponent(stateName).toLowerCase().trim();
@@ -115,6 +31,16 @@ const CityPage = () => {
   );
 
   const cities = stateKey ? allStates[stateKey] : [];
+
+  // Find state image
+const allStateList = [...statesNorth, ...statesSouth];
+
+const stateData = allStateList.find(
+  (s) => s.name.toLowerCase() === stateKey.toLowerCase()
+);
+
+const stateImage = stateData?.image || null;
+
 
   // Get region from query param if provided
   const searchParams = new URLSearchParams(location.search);
@@ -141,42 +67,28 @@ const CityPage = () => {
     }
   };
 
-  // Background brightness controls
-  const handleBrightnessUp = () => {
-    if (currentBrightness < 1) {
-      setCurrentBrightness(prev => prev + 0.1);
-    }
-  };
-
-  const handleBrightnessDown = () => {
-    if (currentBrightness > 0.3) {
-      setCurrentBrightness(prev => prev - 0.1);
-    }
-  };
+ 
 
   if (cities.length === 0) {
     return (
-      <div className="city-page-container">
-        <div className="background-container">
-          <img 
-            src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
-            alt="Scenic Background" 
-            className="background-image" 
-            style={{ filter: `brightness(${currentBrightness})` }}
-          />
-          <div className="overlay"></div>
-        </div>
+      <div className="city-page-container"  style={{
+          backgroundImage: stateImage
+            ? `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url(${stateImage})`
+            : "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55))",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundAttachment: "fixed",
+          minHeight: "100vh",
+          color: "white",
+          padding: "20px",
+        }}>
+        {/* <div className="background-container">
+          
+        </div> */}
 
-        <div className="background-controls">
-          <button className="bg-btn" onClick={handleBrightnessUp} title="Increase Brightness">
-            <i className="fas fa-sun"></i>
-          </button>
-          <button className="bg-btn" onClick={handleBrightnessDown} title="Decrease Brightness">
-            <i className="fas fa-moon"></i>
-          </button>
-        </div>
+        
 
-        <div className="container text-center position-relative z-1 py-5">
+        <div className="container text-center position-relative z-1 py-5"  style={{ marginTop: "40px" }}>
           <motion.div
             className="error-container glass-card p-5 rounded-4 mx-auto"
             style={{ maxWidth: "500px" }}
@@ -191,7 +103,9 @@ const CityPage = () => {
             <motion.button
               className="btn btn-primary px-4 py-2 rounded-pill fw-semibold border-0"
               style={{
+             
                 background: "linear-gradient(45deg, #ff6b6b, #feca57)",
+             
               }}
               onClick={handleBackToStates}
               whileHover={{ 
@@ -209,29 +123,27 @@ const CityPage = () => {
   }
 
   return (
-    <div className="city-page-container">
+    <div className="city-page-container"  style={{
+        backgroundImage: stateImage
+          ? `linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url(${stateImage})`
+          : "linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55))",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+        minHeight: "100vh",
+        color: "white",
+        padding: "20px",
+        position: "relative",
+        overflowX: "hidden",
+      }} >
       {/* Background with glass effect styling */}
-      <div className="background-container">
-        <img 
-          src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
-          alt="Cities Background" 
-          className="background-image" 
-          style={{ filter: `brightness(${currentBrightness})` }}
-        />
-        <div className="overlay"></div>
-      </div>
+      {/* <div className="background-container">
+       
+      </div> */}
 
-      {/* Background Controls */}
-      <div className="background-controls">
-        <button className="bg-btn" onClick={handleBrightnessUp} title="Increase Brightness">
-          <i className="fas fa-sun"></i>
-        </button>
-        <button className="bg-btn" onClick={handleBrightnessDown} title="Decrease Brightness">
-          <i className="fas fa-moon"></i>
-        </button>
-      </div>
+    
 
-      <div className="container position-relative z-1 py-5">
+      <div className="container position-relative z-1 py-5"   style={{ marginTop: "40px" }}>
         {/* Back Button */}
         <motion.button
           className="btn back-button glass-card px-4 py-2 rounded-pill mb-4 border-0"
@@ -243,8 +155,9 @@ const CityPage = () => {
             scale: 1.05,
             x: 5
           }}
+           style={{ background: "linear-gradient(45deg, #ff6b6b, #feca57)"}}
         >
-          <i className="fas fa-arrow-left me-2"></i>
+          {/* <i className="fas fa-arrow-left me-2"></i> */}
           &larr; Back to States
         </motion.button>
 
@@ -255,7 +168,11 @@ const CityPage = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h2 className="page-title gradient-text">
+          <h2 className="page-title" style={{
+    background: "linear-gradient(45deg, #ff6b6b, #feca57)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent"
+  }}>
             Cities in {stateKey}
           </h2>
           <p className="page-subtitle">
@@ -294,7 +211,7 @@ const CityPage = () => {
           transition={{ duration: 0.8, delay: 0.5 }}
         >
           <div className="cta-section glass-card p-4 rounded-4 mx-auto" style={{ maxWidth: "500px" }}>
-            <h4 className="gradient-text mb-3">Need Help Planning?</h4>
+            <h4 className=" mb-3" style={{ background: "linear-gradient(45deg, #ff6b6b, #feca57)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Need Help Planning?</h4>
             <p className="text-light mb-4">
               Let us help you create the perfect itinerary for your journey through {stateKey}
             </p>
@@ -314,6 +231,7 @@ const CityPage = () => {
           </div>
         </motion.div>
       </div>
+    
     </div>
   );
 };

@@ -1,276 +1,140 @@
-// import React, { useEffect, useState } from "react";
-// import { useParams, useNavigate } from "react-router-dom";
-// import { Carousel, Card, Button, Spinner } from "react-bootstrap";
-// import axios from "axios";
-// import NorthCitiesData from "../data/NorthCitiesData";
-// import SouthCitiesData from "../data/SouthCitiesData";
-
-// const CityDetailPage = () => {
-//   const { stateName, cityName } = useParams();
-//   const navigate = useNavigate();
-
-//   const decodedStateName = decodeURIComponent(stateName);
-//   const decodedCityName = decodeURIComponent(cityName);
-
-//   // ✅ Get city data from North or South dataset
-//   const cities =
-//     NorthCitiesData[decodedStateName] ||
-//     SouthCitiesData[decodedStateName] ||
-//     [];
-
-//   const city = cities.find((c) => c.name === decodedCityName);
-
-//   const [weather, setWeather] = useState(null);
-//   const [loadingWeather, setLoadingWeather] = useState(false);
-//   const [errorWeather, setErrorWeather] = useState(null);
-
-//   // ✅ Fetch live weather using WeatherAPI
-//   useEffect(() => {
-//     if (city && city.name) {
-//       const apiKey = "7a0bbeb811d04ebe96765320251410"; // Replace with valid API key
-//       const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${encodeURIComponent(
-//         city.name
-//       )}`;
-
-//       setLoadingWeather(true);
-//       setErrorWeather(null);
-
-//       axios
-//         .get(url)
-//         .then((res) => {
-//           console.log("✅ WeatherAPI response:", res.data);
-//           setWeather(res.data);
-//         })
-//         .catch((err) => {
-//           console.error("❌ WeatherAPI error:", err.response?.data || err.message);
-//           setErrorWeather(
-//             err.response?.data?.error?.message || "Failed to load weather data."
-//           );
-//         })
-//         .finally(() => {
-//           setLoadingWeather(false);
-//         });
-//     }
-//   }, [city]);
-
-//   // If no city found
-//   if (!city) {
-//     return (
-//       <div className="container text-center py-5 text-light">
-//         <h2>City not found!</h2>
-//         <button
-//           className="btn btn-outline-light mt-3"
-//           onClick={() => navigate(-1)}
-//         >
-//           &larr; Back
-//         </button>
-//       </div>
-//     );
-//   }
-
-//   const images = city.images || [city.image];
-
-//   // 🌈 Glassmorphism Style
-//   const glassCardStyle = {
-//     backdropFilter: "blur(16px) saturate(180%)",
-//     backgroundColor: "rgba(255, 255, 255, 0.1)",
-//     border: "1px solid rgba(255, 255, 255, 0.25)",
-//     boxShadow: "0 8px 32px rgba(0, 0, 0, 0.37)",
-//     borderRadius: "16px",
-//     color: "#fff",
-//   };
-
-//   return (
-//     <div
-//       className="py-5 text-light"
-//       style={{
-//         backgroundImage: `url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1920&q=80")`,
-//         backgroundSize: "cover",
-//         backgroundPosition: "center",
-//         backgroundAttachment: "fixed", // Parallax effect
-//         minHeight: "100vh",
-//       }}
-//     >
-//       <div className="container py-5">
-//         {/* Back Button */}
-//         <Button
-//           variant="outline-light"
-//           className="mb-4"
-//           onClick={() => navigate(-1)}
-//         >
-//           &larr; Back to Cities
-//         </Button>
-
-//         {/* ✅ Carousel */}
-//         <Carousel className="mb-4" interval={3000}>
-//           {images.map((img, index) => (
-//             <Carousel.Item key={index}>
-//               <img
-//                 className="d-block w-100 rounded"
-//                 src={img}
-//                 alt={`${city.name} ${index + 1}`}
-//                 style={{ maxHeight: "400px", objectFit: "cover" }}
-//               />
-//               {city.carouselTexts && city.carouselTexts[index] && (
-//                 <Carousel.Caption>
-//                   <h5 className="bg-dark bg-opacity-50 p-2 rounded">
-//                     {city.carouselTexts[index]}
-//                   </h5>
-//                 </Carousel.Caption>
-//               )}
-//             </Carousel.Item>
-//           ))}
-//         </Carousel>
-
-//         {/* Description */}
-//         <Card className="mb-4" style={glassCardStyle}>
-//           <Card.Body>
-//             <Card.Title>Description</Card.Title>
-//             <Card.Text>{city.description}</Card.Text>
-//           </Card.Body>
-//         </Card>
-
-//         {/* ✅ Weather Section */}
-//         <Card className="mb-4" style={glassCardStyle}>
-//           <Card.Body>
-//             <Card.Title>Live Weather in {city.name}</Card.Title>
-
-//             {loadingWeather && (
-//               <div className="text-center my-3">
-//                 <Spinner animation="border" variant="light" /> <br />
-//                 <small>Loading weather...</small>
-//               </div>
-//             )}
-
-//             {errorWeather && (
-//               <Card.Text className="text-danger">{errorWeather}</Card.Text>
-//             )}
-
-//             {weather?.current && (
-//               <Card.Text>
-//                 🌡 Temperature: {weather.current.temp_c}°C <br />
-//                 🌤 Condition: {weather.current.condition.text} <br />
-//                 💧 Humidity: {weather.current.humidity}% <br />
-//                 🌬 Wind: {weather.current.wind_kph} kph
-//               </Card.Text>
-//             )}
-//           </Card.Body>
-//         </Card>
-
-//         {/* Price */}
-//         <Card className="mb-4" style={glassCardStyle}>
-//           <Card.Body>
-//             <Card.Title>Price</Card.Title>
-//             <Card.Text>
-//               Adults: ₹{city.price?.adults || 1000} <br />
-//               Children: ₹{city.price?.children || 500}
-//             </Card.Text>
-//           </Card.Body>
-//         </Card>
-
-//         {/* Highlights */}
-//         {city.highlights && city.highlights.length > 0 && (
-//           <Card className="mb-4" style={glassCardStyle}>
-//             <Card.Body>
-//               <Card.Title>Highlights</Card.Title>
-//               <ul>
-//                 {city.highlights.map((h, idx) => (
-//                   <li key={idx}>{h}</li>
-//                 ))}
-//               </ul>
-//             </Card.Body>
-//           </Card>
-//         )}
-
-//         {/* Itinerary */}
-//         {city.itinerary && city.itinerary.length > 0 && (
-//           <Card className="mb-4" style={glassCardStyle}>
-//             <Card.Body>
-//               <Card.Title>Itinerary</Card.Title>
-//               <ul>
-//                 {city.itinerary.map((item, idx) => (
-//                   <li key={idx}>{item}</li>
-//                 ))}
-//               </ul>
-//             </Card.Body>
-//           </Card>
-//         )}
-
-//         {/* Reviews */}
-//         {city.reviews && city.reviews.length > 0 && (
-//           <Card className="mb-4" style={glassCardStyle}>
-//             <Card.Body>
-//               <Card.Title>Reviews</Card.Title>
-//               {city.reviews.map((r, idx) => (
-//                 <div key={idx} className="mb-2">
-//                   <strong>{r.user}</strong>: {r.comment}
-//                 </div>
-//               ))}
-//             </Card.Body>
-//           </Card>
-//         )}
-
-//         {/* ✅ Enquire Now Button at the End */}
-//         <div className="text-center mt-4">
-//           <Button
-//             variant="warning"
-//             size="lg"
-//             className="fw-bold"
-//             onClick={() => alert(`Thank you for your interest in ${city.name}! We’ll contact you soon.`)}
-//           >
-//             Enquire Now
-//           </Button>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// };
-
-// export default CityDetailPage;
 
 
-
-
-import React, { useEffect, useState } from "react";
+//CityDetailPage.js
+import React, { useEffect, useState } from "react"; 
 import { useParams, useNavigate } from "react-router-dom";
-import { Carousel, Card, Button, Spinner } from "react-bootstrap";
+import { Card, Button, Spinner } from "react-bootstrap";
 import { motion } from "framer-motion";
 import axios from "axios";
 import NorthCitiesData from "../data/NorthCitiesData";
 import SouthCitiesData from "../data/SouthCitiesData";
 import "../styles/CityDetailPage.css";
 
+
 const CityDetailPage = () => {
   const { stateName, cityName } = useParams();
   const navigate = useNavigate();
-
   const decodedStateName = decodeURIComponent(stateName);
   const decodedCityName = decodeURIComponent(cityName);
-
-  // ✅ Get city data from North or South dataset
+  
   const cities =
     NorthCitiesData[decodedStateName] ||
     SouthCitiesData[decodedStateName] ||
     [];
-
   const city = cities.find((c) => c.name === decodedCityName);
-
+  
   const [weather, setWeather] = useState(null);
   const [loadingWeather, setLoadingWeather] = useState(false);
   const [errorWeather, setErrorWeather] = useState(null);
-  const [currentBrightness, setCurrentBrightness] = useState(0.85);
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  // Sample reviews data with avatars, names, comments, and ratings
+  const sampleReviews = [
+    {
+      id: 1,
+      user: "Sarah Johnson",
+      avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80",
+      rating: 5,
+      comment: "Absolutely breathtaking experience! The guides were knowledgeable and the scenery was out of this world. Can't wait to visit again!",
+      date: "2 weeks ago"
+    },
+    {
+      id: 2,
+      user: "Mike Chen",
+      avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80",
+      rating: 4,
+      comment: "Great value for money. The accommodation was comfortable and the activities were well-organized. Some spots were crowded though.",
+      date: "1 month ago"
+    },
+    {
+      id: 3,
+      user: "Emma Davis",
+      avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80",
+      rating: 5,
+      comment: "Perfect family vacation! Our kids loved every moment. The food was amazing and the staff went above and beyond to make us feel welcome.",
+      date: "3 weeks ago"
+    },
+    {
+      id: 4,
+      user: "Alex Rodriguez",
+      avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80",
+      rating: 4,
+      comment: "Adventure of a lifetime! The hiking trails were challenging but rewarding. Beautiful landscapes and professional organization.",
+      date: "2 months ago"
+    },
+    {
+      id: 5,
+      user: "Priya Sharma",
+      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80",
+      rating: 5,
+      comment: "Cultural immersion at its best! Learned so much about local traditions. The sunset views were absolutely magical.",
+      date: "1 week ago"
+    },
+    {
+      id: 6,
+      user: "James Wilson",
+      avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80",
+      rating: 4,
+      comment: "Well-organized tour with excellent guides. The accommodations were comfortable and the food was delicious. Would recommend!",
+      date: "3 months ago"
+    }
+  ];
+
+  // Use city reviews if available, otherwise use sample reviews
+  const enhancedReviews = city?.reviews?.map((review, index) => ({
+    ...review,
+    avatar: review.avatar || sampleReviews[index % sampleReviews.length].avatar,
+    rating: review.rating || sampleReviews[index % sampleReviews.length].rating,
+    date: review.date || sampleReviews[index % sampleReviews.length].date,
+    user: review.user || sampleReviews[index % sampleReviews.length].user,
+    comment: review.comment || sampleReviews[index % sampleReviews.length].comment
+  })) || sampleReviews;
+
+  // Calculate average rating
+  const averageRating = enhancedReviews.length > 0 
+    ? (enhancedReviews.reduce((sum, review) => sum + review.rating, 0) / enhancedReviews.length).toFixed(1)
+    : "0.0";
+
+  // Function to render star ratings
+  const renderStars = (rating) => {
+    return Array.from({ length: 5 }, (_, index) => (
+      <i
+        key={index}
+        className={`fas fa-star ${index < rating ? "text-warning" : "text-secondary"}`}
+      ></i>
+    ));
+  };
+
+  // Function to render average rating stars
+  const renderAverageStars = (rating) => {
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 >= 0.5;
+    
+    return Array.from({ length: 5 }, (_, index) => {
+      if (index < fullStars) {
+        return <i key={index} className="fas fa-star text-warning"></i>;
+      } else if (index === fullStars && hasHalfStar) {
+        return <i key={index} className="fas fa-star-half-alt text-warning"></i>;
+      } else {
+        return <i key={index} className="far fa-star text-secondary"></i>;
+      }
+    });
+  };
+
+  const handleClick = () => {
+    navigate("/contact");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   // ✅ Fetch live weather using WeatherAPI
   useEffect(() => {
     if (city && city.name) {
-      const apiKey = "7a0bbeb811d04ebe96765320251410"; // Replace with valid API key
-      const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${encodeURIComponent(
-        city.name
-      )}`;
-
+      const apiKey = "7a0bbeb811d04ebe96765320251410";
+      const url = `https://api.weatherapi.com/v1/current.json?key=${apiKey}&q=${encodeURIComponent(city.name)}`;
+      
       setLoadingWeather(true);
       setErrorWeather(null);
-
+      
       axios
         .get(url)
         .then((res) => {
@@ -279,9 +143,7 @@ const CityDetailPage = () => {
         })
         .catch((err) => {
           console.error("❌ WeatherAPI error:", err.response?.data || err.message);
-          setErrorWeather(
-            err.response?.data?.error?.message || "Failed to load weather data."
-          );
+          setErrorWeather(err.response?.data?.error?.message || "Failed to load weather data.");
         })
         .finally(() => {
           setLoadingWeather(false);
@@ -289,43 +151,40 @@ const CityDetailPage = () => {
     }
   }, [city]);
 
-  // Background brightness controls
-  const handleBrightnessUp = () => {
-    if (currentBrightness < 1) {
-      setCurrentBrightness(prev => prev + 0.1);
+  // Auto-slide effect
+  useEffect(() => {
+    const images = city?.images || (city?.image ? [city.image] : []);
+    if (images.length > 1) {
+      const interval = setInterval(() => {
+        setCurrentIndex((prev) => (prev + 1) % images.length);
+      }, 5000);
+      return () => clearInterval(interval);
     }
+  }, [city, currentIndex]);
+
+  // Carousel navigation
+  const handleNext = () => {
+    const images = city?.images || (city?.image ? [city.image] : []);
+    setCurrentIndex((prev) => (prev + 1) % images.length);
   };
 
-  const handleBrightnessDown = () => {
-    if (currentBrightness > 0.3) {
-      setCurrentBrightness(prev => prev - 0.1);
-    }
+  const handlePrev = () => {
+    const images = city?.images || (city?.image ? [city.image] : []);
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
   };
+
+  const handleSelect = (selectedIndex) => setCurrentIndex(selectedIndex);
 
   // If no city found
   if (!city) {
     return (
-      <div className="city-detail-container">
-        <div className="background-container">
-          <img 
-            src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
-            alt="Scenic Background" 
-            className="background-image" 
-            style={{ filter: `brightness(${currentBrightness})` }}
-          />
-          <div className="overlay"></div>
-        </div>
-
-        <div className="background-controls">
-          <button className="bg-btn" onClick={handleBrightnessUp} title="Increase Brightness">
-            <i className="fas fa-sun"></i>
-          </button>
-          <button className="bg-btn" onClick={handleBrightnessDown} title="Decrease Brightness">
-            <i className="fas fa-moon"></i>
-          </button>
-        </div>
-
-        <div className="container text-center position-relative z-1 py-5">
+      <div className="city-detail-container" style={{
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url("")`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundAttachment: "fixed"
+        }} >
+        <div className="container text-center position-relative z-1 py-5"  style={{ marginTop: "40px" }}>
           <motion.div
             className="error-container glass-card p-5 rounded-4 mx-auto"
             style={{ maxWidth: "500px" }}
@@ -341,7 +200,7 @@ const CityDetailPage = () => {
                 background: "linear-gradient(45deg, #ff6b6b, #feca57)",
               }}
               onClick={() => navigate(-1)}
-              whileHover={{ 
+              whileHover={{
                 scale: 1.05,
                 boxShadow: "0 10px 25px rgba(255, 107, 107, 0.3)"
               }}
@@ -356,31 +215,22 @@ const CityDetailPage = () => {
   }
 
   const images = city.images || [city.image];
+  const carouselTexts = city.carouselTexts || [];
 
   return (
-    <div className="city-detail-container">
-      {/* Background with glass effect styling */}
-      <div className="background-container">
-        <img 
-          src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" 
-          alt="City Detail Background" 
-          className="background-image" 
-          style={{ filter: `brightness(${currentBrightness})` }}
-        />
-        <div className="overlay"></div>
-      </div>
-
-      {/* Background Controls */}
-      <div className="background-controls">
-        <button className="bg-btn" onClick={handleBrightnessUp} title="Increase Brightness">
-          <i className="fas fa-sun"></i>
-        </button>
-        <button className="bg-btn" onClick={handleBrightnessDown} title="Decrease Brightness">
-          <i className="fas fa-moon"></i>
-        </button>
-      </div>
-
-      <div className="container position-relative z-1 py-5">
+    <div className="city-detail-container" style={{
+        backgroundImage: `linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url(${city.cardImage || city.images?.[0]})`,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        backgroundAttachment: "fixed",
+        backgroundRepeat: "no-repeat",
+        minHeight: "100vh",
+        color: "white",
+        padding: "20px",
+        position: "relative"
+      }}>
+      
+      <div className="container position-relative z-1 py-5"  style={{ marginTop: "40px" }}>
         {/* Back Button */}
         <motion.button
           className="btn back-button glass-card px-4 py-2 rounded-pill mb-4 border-0"
@@ -388,12 +238,13 @@ const CityDetailPage = () => {
           initial={{ opacity: 0, x: -50 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.6 }}
-          whileHover={{ 
+          whileHover={{
             scale: 1.05,
             x: 5
           }}
+          style={{ background: "linear-gradient(45deg, #ff6b6b, #feca57)"}}
         >
-          <i className="fas fa-arrow-left me-2"></i>
+          {/* <i className="fas fa-arrow-left me-2"></i> */}
           &larr; Back to Cities
         </motion.button>
 
@@ -404,7 +255,11 @@ const CityDetailPage = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <h1 className="page-title gradient-text mb-3">
+          <h1 className="page-title mb-3" style={{
+    background: "linear-gradient(45deg, #ff6b6b, #feca57)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent"
+  }}>
             {city.name}
           </h1>
           <p className="page-subtitle">
@@ -412,36 +267,77 @@ const CityDetailPage = () => {
           </p>
         </motion.div>
 
-        {/* ✅ Carousel */}
+        {/* ✅ REDESIGNED CAROUSEL - Glassmorphism Style */}
         <motion.div
           className="mb-5"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <Carousel interval={3000} className="glass-carousel rounded-4 overflow-hidden">
-            {images.map((img, index) => (
-              <Carousel.Item key={index}>
-                <img
-                  className="d-block w-100 carousel-image"
-                  src={img}
-                  alt={`${city.name} ${index + 1}`}
-                />
-                {city.carouselTexts && city.carouselTexts[index] && (
-                  <Carousel.Caption className="glass-caption">
-                    <h5 className="p-3 rounded-3">
-                      {city.carouselTexts[index]}
-                    </h5>
-                  </Carousel.Caption>
-                )}
-              </Carousel.Item>
-            ))}
-          </Carousel>
+          <div className="city-carousel-container">
+            <div className="city-carousel-wrapper">
+              <button
+                className="city-side-nav-btn city-prev-btn"
+                onClick={handlePrev}
+              >
+                ‹
+              </button>
+
+              <div className="city-carousel-inner-wrapper">
+                <div
+                  className="city-carousel-track"
+                  style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+                >
+                  {images.map((img, index) => (
+                    <div className="city-slide" key={index}>
+                      <div className="city-slide-image-container">
+                        <img
+                          src={img}
+                          alt={`${city.name} ${index + 1}`}
+                          className="city-slide-img"
+                          onError={(e) => {
+                            e.target.src = "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80";
+                          }}
+                        />
+                      </div>
+                      {/* Text below the image */}
+                      {carouselTexts[index] && (
+                        <div className="city-slide-text-below">
+                          <h2 className="city-slide-title" >{carouselTexts[index]}</h2>
+                        </div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <button
+                className="city-side-nav-btn city-next-btn"
+                onClick={handleNext}
+              >
+                ›
+              </button>
+            </div>
+
+            {/* Indicators */}
+            {images.length > 1 && (
+              <div className="city-carousel-indicators">
+                {images.map((_, i) => (
+                  <div
+                    key={i}
+                    className={`city-indicator ${i === currentIndex ? "city-indicator-active" : ""}`}
+                    onClick={() => handleSelect(i)}
+                  ></div>
+                ))}
+              </div>
+            )}
+          </div>
         </motion.div>
 
+        {/* Rest of your existing content */}
         <div className="row g-4">
           {/* Description */}
-          <motion.div 
+          <motion.div
             className="col-lg-6"
             initial={{ opacity: 0, x: -50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -455,8 +351,8 @@ const CityDetailPage = () => {
             </Card>
           </motion.div>
 
-          {/* ✅ Weather Section */}
-          <motion.div 
+          {/* Weather Section */}
+          <motion.div
             className="col-lg-6"
             initial={{ opacity: 0, x: 50 }}
             animate={{ opacity: 1, x: 0 }}
@@ -465,18 +361,15 @@ const CityDetailPage = () => {
             <Card className="glass-card h-100">
               <Card.Body className="p-4">
                 <Card.Title className="gradient-text fs-3 mb-3">Live Weather</Card.Title>
-
                 {loadingWeather && (
                   <div className="text-center my-4">
-                    <Spinner animation="border" variant="light" size="lg" /> 
+                    <Spinner animation="border" variant="light" size="lg" />
                     <p className="text-light mt-2 mb-0">Loading weather data...</p>
                   </div>
                 )}
-
                 {errorWeather && (
                   <Card.Text className="text-warning fs-5">{errorWeather}</Card.Text>
                 )}
-
                 {weather?.current && (
                   <div className="weather-info text-light">
                     <div className="weather-item mb-2">
@@ -502,7 +395,7 @@ const CityDetailPage = () => {
           </motion.div>
 
           {/* Price */}
-          <motion.div 
+          <motion.div
             className="col-lg-6"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -527,7 +420,7 @@ const CityDetailPage = () => {
 
           {/* Highlights */}
           {city.highlights && city.highlights.length > 0 && (
-            <motion.div 
+            <motion.div
               className="col-lg-6"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -551,7 +444,7 @@ const CityDetailPage = () => {
 
           {/* Itinerary */}
           {city.itinerary && city.itinerary.length > 0 && (
-            <motion.div 
+            <motion.div
               className="col-12"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -575,9 +468,9 @@ const CityDetailPage = () => {
             </motion.div>
           )}
 
-          {/* Reviews */}
-          {city.reviews && city.reviews.length > 0 && (
-            <motion.div 
+          {/* 🗣️ ENHANCED REVIEWS SECTION with Average Rating */}
+          {enhancedReviews.length > 0 && (
+            <motion.div
               className="col-12"
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -585,17 +478,53 @@ const CityDetailPage = () => {
             >
               <Card className="glass-card">
                 <Card.Body className="p-4">
-                  <Card.Title className="gradient-text fs-3 mb-3">Traveler Reviews</Card.Title>
-                  <div className="reviews-container">
-                    {city.reviews.map((r, idx) => (
-                      <div key={idx} className="review-item mb-4 p-3 glass-card-inner rounded-3">
-                        <div className="d-flex align-items-center mb-2">
-                          <i className="fas fa-user-circle me-3 text-warning fs-4"></i>
-                          <strong className="text-light fs-5">{r.user}</strong>
+                  <div className="d-flex justify-content-between align-items-center flex-wrap mb-4">
+                    <div>
+                      <Card.Title className="gradient-text fs-3 mb-2">Traveler Reviews</Card.Title>
+                      <p className="text-light mb-0">What our guests say about their experience</p>
+                    </div>
+                    <div className="city-average-rating-box text-center">
+                      <div className="city-average-rating-score">{averageRating}</div>
+                      <div className="city-average-rating-stars">
+                        {renderAverageStars(parseFloat(averageRating))}
+                      </div>
+                      <div className="city-average-rating-text">
+                        Based on {enhancedReviews.length} reviews
+                      </div>
+                    </div>
+                  </div>
+                  <div className="city-reviews-grid">
+                    {enhancedReviews.map((review) => (
+                      <div key={review.id} className="city-review-card glass-card-inner rounded-4 p-4">
+                        <div className="city-review-header mb-3">
+                          <div className="city-reviewer-info d-flex align-items-center">
+                            <img 
+                              src={review.avatar} 
+                              alt={review.user}
+                              className="city-review-avatar me-3"
+                            />
+                            <div className="city-reviewer-details">
+                              <h5 className="city-reviewer-name text-light mb-1">{review.user}</h5>
+                              <div className="city-review-stars">
+                                {renderStars(review.rating)}
+                                <span className="city-review-date text-muted ms-2">{review.date}</span>
+                              </div>
+                            </div>
+                          </div>
                         </div>
-                        <p className="text-light mb-0 fs-5 lh-base">{r.comment}</p>
+                        <p className="city-review-comment text-light mb-0 fs-5 lh-base">
+                          "{review.comment}"
+                        </p>
                       </div>
                     ))}
+                  </div>
+                  
+                  {/* Load More Reviews Button */}
+                  <div className="text-center mt-4">
+                    <button className="btn city-btn-load-reviews">
+                      <i className="fas fa-comments me-2"></i>
+                      Load More Reviews
+                    </button>
                   </div>
                 </Card.Body>
               </Card>
@@ -603,8 +532,8 @@ const CityDetailPage = () => {
           )}
         </div>
 
-        {/* ✅ Enquire Now Button */}
-        <motion.div 
+        {/* Enquire Now Button */}
+        <motion.div
           className="text-center mt-5 pt-4"
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
@@ -612,8 +541,8 @@ const CityDetailPage = () => {
         >
           <motion.button
             className="btn btn-enquire px-5 py-3 rounded-pill fw-bold fs-4 border-0"
-            onClick={() => alert(`Thank you for your interest in ${city.name}! We'll contact you soon.`)}
-            whileHover={{ 
+            onClick={handleClick}
+            whileHover={{
               scale: 1.05,
               boxShadow: "0 15px 35px rgba(255, 107, 107, 0.4)"
             }}
@@ -624,6 +553,7 @@ const CityDetailPage = () => {
           </motion.button>
         </motion.div>
       </div>
+    
     </div>
   );
 };

@@ -75,26 +75,27 @@ export default function Services() {
         background: "linear-gradient(135deg, #1a1a2e 0%, #16213e 100%)",
         overflow: "hidden",
         minHeight: "100vh",
+
       }}
     >
       {/* Background Image with Overlay */}
       <div className="background-container">
-        <img
-          src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2035&q=80"
-          alt="Services Background"
-          className="background-image"
-        />
-        <div className="background-overlay"></div>
+
       </div>
 
       <div className="container position-relative z-1">
         {/* Main Heading */}
         <motion.h2
-          className="text-center fw-bold mb-5 display-4 gradient-text"
+          className="text-center fw-bold mb-5 display-4 "
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
+           style={{
+    background: "linear-gradient(45deg, #ff6b6b, #feca57)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent"
+  }}
         >
           Our Premium Services
         </motion.h2>
@@ -104,7 +105,7 @@ export default function Services() {
           {services.map((service, i) => (
             <motion.div
               key={i}
-              className="col-lg-4 col-md-6 mb-4"
+              className="col-lg-4 col-md-6 mb-4 "
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               transition={{ delay: i * 0.15 }}
@@ -112,11 +113,13 @@ export default function Services() {
             >
               <motion.div
                 className="glass-card p-4 rounded-4 h-100 text-center service-main-card"
+                style={{ minHeight: "380px" }}
                 whileHover={{ 
                   y: -10,
                   scale: 1.02,
                   transition: { type: "spring", stiffness: 300 }
                 }}
+
               >
                 <div className="service-icon-wrapper mb-3">
                   <span className="service-icon">{service.icon}</span>
@@ -137,11 +140,16 @@ export default function Services() {
           viewport={{ once: true }}
         >
           <motion.h3
-            className="fw-bold mb-5 text-center display-5 gradient-text"
+            className="fw-bold mb-5 text-center display-5"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2, duration: 0.6 }}
             viewport={{ once: true }}
+    style={{
+    background: "linear-gradient(45deg, #ff6b6b, #feca57)",
+    WebkitBackgroundClip: "text",
+    WebkitTextFillColor: "transparent"
+  }}
           >
             Complimentary Services
           </motion.h3>
@@ -150,7 +158,7 @@ export default function Services() {
             {complimentaryServices.map((service, i) => (
               <motion.div
                 key={i}
-                className="col-xl-3 col-lg-4 col-md-6 mb-4"
+                className="col-xl-3 col-lg-4 col-md-6 mb-4 "
                 initial={{ opacity: 0, scale: 0.8 }}
                 whileInView={{ opacity: 1, scale: 1 }}
                 transition={{ delay: i * 0.2 }}
@@ -158,13 +166,15 @@ export default function Services() {
               >
                 <motion.div
                   className="glass-card p-4 rounded-4 h-100 text-center service-complimentary-card"
+                    style={{ minHeight: "350px" }}
                   whileHover={{ 
                     y: -8,
                     scale: 1.05,
                     transition: { type: "spring", stiffness: 300 }
                   }}
+                 
                 >
-                  <div className="complimentary-icon-wrapper mb-3">
+                  <div className="complimentary-icon-wrapper mb-3" >
                     <span className="complimentary-icon">{service.icon}</span>
                   </div>
                   <h6 className="text-white fw-bold mb-3 fs-5">{service.title}</h6>

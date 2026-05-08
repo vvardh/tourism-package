@@ -1,0 +1,74 @@
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+/* 
+ background: linear-gradient(135deg, #0f1a2e 0%, #1d2b3a 100%);
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.5s ease; */
+}
+
+/* 🔹 Background Video */
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1; /* stays behind overlay and text */
+}
+
+/* 🔹 Dark Overlay for contrast */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 2; /* above video, below content */
+}
+
+/* 🔹 Centered Content */
+.hero-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  z-index: 3; /* above overlay and video */
+  color: white;
+  padding: 0 20px;
+}
+
+/* 🔹 Gradient Button */
+.hero-btn {
+  border-radius: 50px;
+  padding: 12px 32px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  color: white;
+  border: none;
+  transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+  background: linear-gradient(45deg, #ff7b7b, #ffd56b);
+  color: white;
+}
+
+/* 🔹 Gradient Title Text */
+.gradient-text {
+   background: linear-gradient(45deg, #ff6b6b, #feca57);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text; 
+  
+}

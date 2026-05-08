@@ -1,0 +1,196 @@
+/* styles/universal-font.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* ===== BOOTSTRAP CSS VARIABLES (Primary Method) ===== */
+:root {
+  --bs-font-sans-serif: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+  --bs-body-font-weight: 400;
+  --bs-body-font-style: normal;
+  --bs-body-color: #212529;
+  --bs-heading-font-weight: 600;
+}
+
+/* ===== BOOTSTRAP COMPONENTS & CLASSES ===== */
+/* Apply to Bootstrap-specific components */
+.btn, .form-control, .form-select, .form-label, .form-text,
+.input-group, .input-group-text,
+.navbar, .nav, .nav-link, .nav-item, .navbar-brand, .navbar-text,
+.dropdown, .dropdown-menu, .dropdown-item, .dropdown-header,
+.modal, .modal-header, .modal-body, .modal-footer, .modal-title,
+.card, .card-header, .card-body, .card-footer, .card-title, .card-text,
+.alert, .alert-heading,
+.badge,
+.progress,
+.list-group, .list-group-item,
+.table, .table th, .table td,
+.tooltip, .popover,
+.accordion, .accordion-header, .accordion-button, .accordion-body,
+.carousel, .carousel-caption,
+.offcanvas, .offcanvas-header, .offcanvas-body,
+.toast, .toast-header, .toast-body,
+.breadcrumb, .breadcrumb-item,
+.pagination, .page-link, .page-item,
+.spinner-border, .spinner-grow,
+.progress-bar,
+.tooltip-inner,
+.popover-header, .popover-body {
+  font-family: var(--bs-body-font-family);
+  font-weight: inherit;
+  font-style: inherit;
+}
+
+/* ===== BOOTSTRAP UTILITY CLASSES ===== */
+/* Font weight utilities */
+.fw-light { font-weight: 300 !important; }
+.fw-lighter { font-weight: 300 !important; }
+.fw-normal { font-weight: 400 !important; }
+.fw-medium { font-weight: 500 !important; }
+.fw-semibold { font-weight: 600 !important; }
+.fw-bold { font-weight: 700 !important; }
+.fw-bolder { font-weight: 800 !important; }
+
+/* Font style utilities */
+.fst-italic { font-style: italic !important; }
+.fst-normal { font-style: normal !important; }
+
+/* Text decoration */
+.text-decoration-none { text-decoration: none !important; }
+.text-decoration-underline { text-decoration: underline !important; }
+.text-decoration-line-through { text-decoration: line-through !important; }
+
+/* ===== FALLBACK: CSS PROPERTIES & HTML ELEMENTS ===== */
+/* Base body styles - works regardless of Bootstrap */
+body {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1.5;
+  color: #212529;
+}
+
+/* Universal inheritance for all elements */
+* {
+  font-family: inherit;
+  font-weight: inherit;
+  font-style: inherit;
+}
+
+/* Comprehensive HTML element coverage */
+h1, h2, h3, h4, h5, h6,
+p, span, a, div, section, article, header, footer, main, aside, nav,
+label, small, strong, em, i, b, u, s,
+input, textarea, select, button, option, optgroup,
+table, thead, tbody, tfoot, th, td, tr, caption,
+ul, ol, li, dl, dt, dd,
+menu, figure, figcaption,
+blockquote, cite, q,
+code, pre, kbd, samp, var,
+mark, ins, del, sup, sub,
+details, summary, time,
+fieldset, legend, output,
+progress, meter,
+ruby, rt, rp, bdi, bdo {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ===== SPECIFIC ELEMENT ENHANCEMENTS ===== */
+/* Headings with semantic weights */
+h1, .h1, h2, .h2, h3, .h3 { 
+  font-weight: 600; 
+  line-height: 1.25;
+}
+
+h4, .h4, h5, .h5 { 
+  font-weight: 500; 
+  line-height: 1.3;
+}
+
+h6, .h6 { 
+  font-weight: 400; 
+  line-height: 1.4;
+}
+
+/* Form elements specificity */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="tel"],
+input[type="url"],
+input[type="search"],
+input[type="date"],
+input[type="time"],
+input[type="datetime-local"],
+textarea,
+select {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  font-size: 1rem;
+}
+
+/* Buttons specificity */
+button,
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+  font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-weight: 500; /* Slightly bolder for buttons */
+}
+
+/* Semantic text elements */
+strong, b {
+  font-weight: 600;
+}
+
+em, i {
+  font-style: italic;
+}
+
+small, .small {
+  font-size: 0.875em;
+  font-weight: 400;
+}
+
+/* Code and monospace elements (preserve monospace) */
+code, pre, kbd, samp {
+  font-family: 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', monospace;
+  font-weight: 400;
+}
+
+/* ===== CUSTOM UTILITY CLASSES (Backup) ===== */
+/* Font family utilities */
+.font-inter { font-family: 'Inter', sans-serif !important; }
+.font-system { font-family: system-ui, -apple-system, sans-serif !important; }
+
+/* Line height utilities */
+.lh-1 { line-height: 1 !important; }
+.lh-sm { line-height: 1.25 !important; }
+.lh-base { line-height: 1.5 !important; }
+.lh-lg { line-height: 2 !important; }
+
+/* Letter spacing */
+.ls-tight { letter-spacing: -0.025em !important; }
+.ls-normal { letter-spacing: 0 !important; }
+.ls-wide { letter-spacing: 0.025em !important; }
+
+/* Text transform */
+.text-uppercase { text-transform: uppercase !important; }
+.text-lowercase { text-transform: lowercase !important; }
+.text-capitalize { text-transform: capitalize !important; }
+.text-none { text-transform: none !important; }
+
+/* ===== RESPONSIVE FONT SIZES ===== */
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 1200px) {
+  html {
+    font-size: 18px;
+  }
+}

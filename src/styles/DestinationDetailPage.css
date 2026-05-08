@@ -1,5 +1,6 @@
 /* DestinationDetailPage.css - Premium HorizonView Redesign */
 @import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
 
 .destination-detail-page {
   min-height: 100vh;
@@ -7,6 +8,7 @@
   background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
   overflow-x: hidden;
   font-family: 'Inter', sans-serif;
+  color: white;
 }
 
 /* Premium Background */
@@ -126,6 +128,12 @@
   100% { transform: rotate(360deg); }
 }
 
+.spinner-container p {
+  font-size: 1.1rem;
+  color: #cbd5e1;
+  margin: 0;
+}
+
 /* Premium Back Button */
 .premium-back-btn {
   background: rgba(255, 255, 255, 0.1);
@@ -139,6 +147,8 @@
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+  border: none;
+  cursor: pointer;
 }
 
 .premium-back-btn::before {
@@ -169,72 +179,168 @@
   font-weight: 600;
 }
 
-/* Hero Section */
-.destination-hero {
-  padding: 40px 0;
-  animation: slideInUp 0.8s ease-out;
+
+
+/* 🎠 Destination Carousel Styles */
+.destination-carousel-container {
+  width: 100%;
+  position: relative;
+  margin: 0 auto;
 }
 
-.category-badge {
-  display: inline-block;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
-  color: white;
-  padding: 8px 20px;
+.destination-carousel-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.destination-carousel-inner-wrapper {
+  width: 90%;
+  overflow: hidden;
   border-radius: 20px;
-  font-size: 0.85rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
+              0 8px 30px rgba(0, 0, 0, 0.3),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.destination-carousel-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.destination-slide {
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.destination-slide-image-container {
+  width: 100%;
+  height: 500px;
+  position: relative;
+  overflow: hidden;
+}
+
+.destination-slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.8s ease;
+}
+
+.destination-slide-img:hover {
+  transform: scale(1.05);
+}
+
+/* Text below the image */
+.destination-slide-text-below {
+  padding: 25px;
+  /* background: linear-gradient(135deg, rgba(79, 70, 229, 0.9), rgba(6, 182, 212, 0.9)); */
+  text-align: center;
+}
+
+.destination-slide-title {
+  /* font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
   font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
-}
-
-.destination-title {
-  font-family: 'DM Serif Display', serif;
-  font-size: 4rem;
-  font-weight: 400;
   color: #ffffff;
-  margin-bottom: 1.5rem;
-  line-height: 1.1;
-}
-
-.title-accent {
-  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  margin: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3); */
+      background: linear-gradient(45deg, #ff6b6b, #feca57);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.title-decoration {
+.destination-side-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 24px;
+  cursor: pointer;
+  backdrop-filter: blur(15px);
+  transition: all 0.3s ease;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 2rem;
+  border: none;
+  outline: none;
 }
 
-.decoration-line {
-  width: 80px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, #4f46e5, transparent);
+.destination-side-nav-btn:hover {
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  border-color: #4f46e5;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 8px 25px rgba(79, 70, 229, 0.3);
 }
 
-.decoration-dot {
-  width: 8px;
-  height: 8px;
-  background: #4f46e5;
+.destination-prev-btn {
+  left: -30px;
+}
+
+.destination-next-btn {
+  right: -30px;
+}
+
+/* Indicators */
+.destination-carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.destination-indicator {
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  margin: 0 20px;
-  animation: pulse 2s infinite;
+  background: rgba(255, 255, 255, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  position: relative;
 }
 
-.destination-subtitle {
-  font-family: 'Inter', sans-serif;
-  font-size: 1.3rem;
-  color: #cbd5e1;
-  line-height: 1.6;
-  max-width: 600px;
-  margin: 0 auto;
-  opacity: 0.9;
+.destination-indicator-active {
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  transform: scale(1.3);
+  box-shadow: 0 0 15px rgba(79, 70, 229, 0.5);
+}
+
+.destination-indicator:hover {
+  background: rgba(255, 255, 255, 0.5);
+  transform: scale(1.2);
+}
+
+.destination-indicator::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: -4px;
+  right: -4px;
+  bottom: -4px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  transition: border-color 0.3s ease;
+}
+
+.destination-indicator:hover::before {
+  border-color: #4f46e5;
 }
 
 /* Glass Card Styles */
@@ -259,6 +365,12 @@
   transform: translateY(-5px);
 }
 
+.glass-card-inner {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 .content-card {
   padding: 0;
   margin-bottom: 2rem;
@@ -270,16 +382,20 @@
 }
 
 .card-title {
-  font-family: 'DM Serif Display', serif;
+  /* font-family: 'DM Serif Display', serif;
   font-size: 1.8rem;
   color: #ffffff;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.5rem; */
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .card-accent {
   width: 60px;
   height: 3px;
-  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
   border-radius: 2px;
 }
 
@@ -297,38 +413,6 @@
 .slide-in-card.visible {
   opacity: 1;
   transform: translateY(0);
-}
-
-/* Premium Carousel */
-.carousel-section {
-  padding: 0;
-}
-
-.premium-carousel {
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.carousel-image {
-  width: 100%;
-  height: 500px;
-  object-fit: cover;
-  transition: transform 0.8s ease;
-}
-
-.premium-carousel:hover .carousel-image {
-  transform: scale(1.05);
-}
-
-.glass-caption {
-  background: rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: white;
-  font-weight: 600;
-  border-radius: 15px;
-  padding: 1rem 1.5rem;
-  bottom: 2rem;
 }
 
 /* Destination Description */
@@ -407,6 +491,283 @@
 
 .itinerary-list li:hover .itinerary-number {
   transform: scale(1.1);
+}
+
+/* 🗣️ Enhanced Reviews Section Styles */
+.average-rating-box {
+  background: linear-gradient(135deg, rgba(79, 70, 229, 0.2), rgba(6, 182, 212, 0.2));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  min-width: 150px;
+  backdrop-filter: blur(10px);
+}
+
+.average-rating-score {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.average-rating-stars {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.average-rating-stars .fa-star,
+.average-rating-stars .fa-star-half-alt,
+.average-rating-stars .far.fa-star {
+  font-size: 1rem;
+  color: #f59e0b;
+}
+
+.average-rating-stars .far.fa-star {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.average-rating-text {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+  opacity: 0.8;
+}
+
+/* Reviews Grid */
+.destination-reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 25px;
+  margin-top: 20px;
+}
+
+.destination-review-card {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  animation: fadeInUp 0.6s ease forwards;
+  position: relative;
+  overflow: hidden;
+}
+
+.destination-review-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+  transition: left 0.6s ease;
+}
+
+.destination-review-card:hover::before {
+  left: 100%;
+}
+
+.destination-review-card:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateY(-8px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.4),
+    0 8px 30px rgba(79, 70, 229, 0.2);
+}
+
+/* Review Header */
+.destination-review-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 15px;
+}
+
+.destination-reviewer-info {
+  display: flex;
+  align-items: flex-start;
+}
+
+.destination-review-avatar {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.destination-review-card:hover .destination-review-avatar {
+  border-color: #4f46e5;
+  transform: scale(1.08);
+  box-shadow: 0 0 20px rgba(79, 70, 229, 0.4);
+}
+
+.destination-reviewer-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.destination-reviewer-name {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 600;
+  font-size: 1.3rem;
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.destination-review-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.destination-review-stars .fa-star {
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.destination-review-stars .text-warning {
+  color: #f59e0b !important;
+  text-shadow: 0 0 8px rgba(245, 158, 11, 0.4);
+}
+
+.destination-review-stars .text-secondary {
+  color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.destination-review-date {
+  font-size: 0.85rem;
+  color: #94a3b8 !important;
+  margin-left: 10px;
+  font-weight: 500;
+}
+
+/* Review Comment */
+.destination-review-comment {
+  line-height: 1.7;
+  font-style: italic;
+  position: relative;
+  padding-left: 25px;
+  margin-top: 15px;
+  font-size: 1.05rem !important;
+  color: #e2e8f0 !important;
+}
+
+.destination-review-comment::before {
+  content: '"';
+  position: absolute;
+  left: 0;
+  top: -5px;
+  font-size: 3.5rem;
+  color: rgba(79, 70, 229, 0.3);
+  font-family: serif;
+  line-height: 1;
+}
+
+.destination-review-comment::after {
+  content: '"';
+  font-size: 3.5rem;
+  color: rgba(79, 70, 229, 0.3);
+  font-family: serif;
+  line-height: 0;
+  vertical-align: top;
+  margin-left: 5px;
+}
+
+/* Load More Reviews Button */
+.btn-load-reviews {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #e2e8f0;
+  padding: 12px 30px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-load-reviews::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.6s ease;
+}
+
+.btn-load-reviews:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  color: white;
+}
+
+.btn-load-reviews:hover::before {
+  left: 100%;
+}
+
+/* Animation for review cards */
+.destination-review-card {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.destination-review-card:nth-child(1) { animation-delay: 0.1s; }
+.destination-review-card:nth-child(2) { animation-delay: 0.2s; }
+.destination-review-card:nth-child(3) { animation-delay: 0.3s; }
+.destination-review-card:nth-child(4) { animation-delay: 0.4s; }
+.destination-review-card:nth-child(5) { animation-delay: 0.5s; }
+.destination-review-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Review Card Hover Effects */
+.destination-review-card {
+  position: relative;
+}
+
+.destination-review-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.destination-review-card:hover::after {
+  transform: scaleX(1);
 }
 
 /* Weather Section */
@@ -532,6 +893,9 @@
   box-shadow: 0 8px 30px rgba(79, 70, 229, 0.4);
   position: relative;
   overflow: hidden;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-block;
 }
 
 .premium-enquire-btn::before {
@@ -550,6 +914,7 @@
   box-shadow: 0 15px 40px rgba(79, 70, 229, 0.6);
   background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
   color: white;
+  text-decoration: none;
 }
 
 .premium-enquire-btn:hover::before {
@@ -604,7 +969,7 @@
   }
 }
 
-/* Scroll Animation JavaScript */
+/* Scroll Animation */
 .scroll-animation {
   opacity: 0;
   transform: translateY(30px);
@@ -616,41 +981,100 @@
   transform: translateY(0);
 }
 
-
-.scroll-animation {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+/* Enhanced Review Card States */
+.destination-review-card:active {
+  transform: translateY(-2px);
+  transition: transform 0.1s ease;
 }
 
-.scroll-animation.visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Focus states for accessibility */
+.destination-review-card:focus-within {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
 }
 
-
-.scroll-animation {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+.btn-load-reviews:focus,
+.premium-back-btn:focus,
+.premium-enquire-btn:focus,
+.destination-side-nav-btn:focus {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
 }
 
-.scroll-animation.visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Utility Classes */
+.mt-6 {
+  margin-top: 4rem !important;
 }
 
-.slide-in-card {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.8s ease-in-out;
+.position-relative.z-1 {
+  position: relative;
+  z-index: 1;
 }
 
-.slide-in-card.visible {
-  opacity: 1;
-  transform: translateY(0);
+/* Ensure the carousel is properly displayed */
+.destination-carousel-container * {
+  box-sizing: border-box;
 }
 
+.destination-carousel-track {
+  will-change: transform;
+}
+
+/* Custom Scrollbar */
+.destination-detail-page::-webkit-scrollbar {
+  width: 8px;
+}
+
+.destination-detail-page::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.destination-detail-page::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  border-radius: 10px;
+}
+
+.destination-detail-page::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #4338ca, #0891b2);
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Performance optimizations */
+.glass-card {
+  will-change: transform;
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .glass-card,
+  .premium-back-btn,
+  .premium-enquire-btn,
+  .destination-review-card,
+  .destination-side-nav-btn,
+  .btn-load-reviews {
+    transition: none;
+  }
+  
+  .destination-review-card {
+    animation: none;
+  }
+  
+  .loading-spinner {
+    animation: none;
+  }
+  
+  .shape {
+    animation: none;
+  }
+  
+  .destination-slide-img {
+    transition: none;
+  }
+}
 
 /* Responsive Design */
 @media (max-width: 1200px) {
@@ -658,8 +1082,13 @@
     font-size: 3.5rem;
   }
   
-  .carousel-image {
+  .destination-slide-image-container {
     height: 450px;
+  }
+  
+  .destination-reviews-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
   }
 }
 
@@ -673,8 +1102,56 @@
     max-width: 500px;
   }
   
-  .carousel-image {
+  .destination-carousel-inner-wrapper {
+    width: 95%;
+  }
+  
+  .destination-side-nav-btn {
+    width: 55px;
+    height: 55px;
+    font-size: 22px;
+  }
+  
+  .destination-prev-btn {
+    left: -25px;
+  }
+  
+  .destination-next-btn {
+    right: -25px;
+  }
+  
+  .destination-slide-image-container {
     height: 400px;
+  }
+  
+  .destination-slide-text-below {
+    padding: 20px;
+  }
+  
+  .destination-slide-title {
+    font-size: 1.8rem;
+  }
+  
+  .destination-reviews-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+  
+  .average-rating-box {
+    min-width: 140px;
+    padding: 15px;
+  }
+  
+  .average-rating-score {
+    font-size: 2.2rem;
+  }
+  
+  .destination-review-avatar {
+    width: 55px;
+    height: 55px;
+  }
+  
+  .destination-reviewer-name {
+    font-size: 1.2rem;
   }
 }
 
@@ -696,13 +1173,181 @@
     max-width: 400px;
   }
   
-  .carousel-image {
+  .destination-slide-image-container {
     height: 350px;
+  }
+  
+  .destination-slide-text-below {
+    padding: 15px;
+  }
+  
+  .destination-slide-title {
+    font-size: 1.6rem;
+  }
+  
+  .destination-side-nav-btn {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+  }
+  
+  .destination-prev-btn {
+    left: -20px;
+  }
+  
+  .destination-next-btn {
+    right: -20px;
+  }
+  
+  .destination-carousel-indicators {
+    margin-top: 20px;
+  }
+  
+  .destination-indicator {
+    width: 12px;
+    height: 12px;
   }
   
   .premium-enquire-btn {
     font-size: 1.1rem;
     padding: 16px 35px;
+  }
+  
+  .destination-reviews-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .card-header .d-flex {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  
+  .average-rating-box {
+    width: 100%;
+    max-width: 200px;
+    margin: 0 auto;
+  }
+  
+  .destination-review-card {
+    padding: 20px !important;
+  }
+  
+  .destination-review-avatar {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .destination-reviewer-name {
+    font-size: 1.1rem;
+  }
+  
+  .destination-review-comment {
+    font-size: 1rem !important;
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 576px) {
+  .destination-detail-page {
+    padding: 50px 0;
+  }
+  
+  .destination-title {
+    font-size: 2.2rem;
+  }
+  
+  .destination-subtitle {
+    font-size: 1rem;
+    max-width: 300px;
+  }
+  
+  .destination-slide-image-container {
+    height: 300px;
+  }
+  
+  .destination-slide-text-below {
+    padding: 12px;
+  }
+  
+  .destination-slide-title {
+    font-size: 1.4rem;
+  }
+  
+  .destination-side-nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+  
+  .destination-prev-btn {
+    left: -15px;
+  }
+  
+  .destination-next-btn {
+    right: -15px;
+  }
+  
+  .destination-carousel-indicators {
+    gap: 10px;
+    margin-top: 15px;
+  }
+  
+  .destination-indicator {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .premium-enquire-btn {
+    font-size: 1rem;
+    padding: 14px 30px;
+  }
+  
+  .glass-card {
+    border-radius: 15px !important;
+  }
+  
+  .destination-review-card {
+    padding: 15px !important;
+  }
+  
+  .destination-reviewer-info {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  .destination-reviewer-details {
+    width: 100%;
+  }
+  
+  .destination-review-stars {
+    justify-content: center;
+  }
+  
+  .destination-review-avatar {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .destination-reviewer-name {
+    font-size: 1.1rem;
+  }
+  
+  .destination-review-comment {
+    font-size: 0.95rem !important;
+    padding-left: 15px;
+    text-align: center;
+  }
+  
+  .destination-review-comment::before {
+    font-size: 3rem;
+  }
+  
+  .btn-load-reviews {
+    width: 100%;
+    padding: 10px 20px;
   }
   
   .card-header {
@@ -714,36 +1359,116 @@
   }
 }
 
-@media (max-width: 576px) {
+/* Extra Small Devices */
+@media (max-width: 400px) {
   .destination-title {
-    font-size: 2.2rem;
+    font-size: 2rem;
   }
   
-  .category-badge {
-    font-size: 0.8rem;
-    padding: 6px 16px;
+  .destination-subtitle {
+    font-size: 0.95rem;
+    max-width: 280px;
   }
   
-  .carousel-image {
-    height: 300px;
+  .destination-slide-image-container {
+    height: 250px;
   }
   
-  .premium-enquire-btn {
-    font-size: 1rem;
-    padding: 14px 30px;
+  .destination-reviews-grid {
+    grid-template-columns: 1fr;
   }
   
-  .weather-temp {
-    font-size: 2.5rem;
+  .destination-review-card {
+    margin: 0 -10px;
+    border-radius: 10px !important;
   }
 }
 
-/* Utility Classes */
-.mt-6 {
-  margin-top: 4rem !important;
+/* Print Styles */
+@media print {
+  .destination-detail-page {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .glass-card {
+    background: white !important;
+    border: 1px solid #ddd !important;
+    box-shadow: none !important;
+  }
+  
+  .destination-review-card {
+    break-inside: avoid;
+    border: 1px solid #ddd;
+    background: white !important;
+    color: black !important;
+  }
+  
+  .destination-review-comment {
+    color: black !important;
+  }
+  
+  .premium-back-btn,
+  .premium-enquire-btn,
+  .btn-load-reviews,
+  .destination-side-nav-btn {
+    display: none !important;
+  }
 }
 
-.position-relative.z-1 {
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .glass-card {
+    border: 2px solid white;
+    background: black;
+  }
+  
+  .destination-review-card {
+    border: 2px solid white;
+    background: black;
+  }
+}
+
+/* Dark mode support (already dark, but for completeness) */
+@media (prefers-color-scheme: dark) {
+  .destination-detail-page {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+  }
+}
+
+.destination-hero {
   position: relative;
-  z-index: 1;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.category-badge {
+  display: inline-block;
+  background-color: rgba(255, 255, 255, 0.85);
+  color: #222;
+  border-radius: 30px;
+  padding: 8px 20px;
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.title-accent {
+  color: #ffc107;
+}
+
+.title-decoration .decoration-line {
+  width: 60px;
+  height: 2px;
+  background: #ffc107;
+}
+
+.title-decoration .decoration-dot {
+  width: 10px;
+  height: 10px;
+  background: #ffc107;
+  border-radius: 50%;
 }

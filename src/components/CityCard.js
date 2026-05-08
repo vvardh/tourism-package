@@ -12,14 +12,14 @@ const CityCard = ({ city, stateName }) => {
   return (
     <div className="travel-card position-relative overflow-hidden shadow-lg">
       <img
-      src={city.image} alt={city.name}
+      src={city.cardImage} alt={city.name}
         className="travel-image"
       />
 
       <div className="travel-overlay position-absolute bottom-0 start-0 end-0 text-white p-4">
-        <h5 className="fw-bold">{city.name}</h5>
+        <h5 className="fw-bold" style={{ background: "linear-gradient(45deg, #ff6b6b, #feca57)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{city.name}</h5>
 
-        <button className="btn reserve-btn w-100 py-2 rounded-pill fw-semibold" onClick={handleViewDetails}>
+        <button className="btn reserve-btn w-100 py-2 rounded-pill fw-semibold" style={{ background: "linear-gradient(45deg, #ff6b6b, #feca57)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }} onClick={handleViewDetails}>
           View Details
         </button>
       </div>
